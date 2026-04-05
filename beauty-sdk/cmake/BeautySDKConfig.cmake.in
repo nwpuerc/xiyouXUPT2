@@ -1,0 +1,15 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# 查找依赖（如果有）
+# find_dependency(OpenMP)
+
+include("${CMAKE_CURRENT_LIST_DIR}/BeautySDKTargets.cmake")
+
+check_required_components(BeautySDK)
+
+# 提供便捷的导入目标
+if(NOT TARGET BeautySDK::beauty_sdk)
+    add_library(BeautySDK::beauty_sdk ALIAS beauty_sdk)
+endif()
